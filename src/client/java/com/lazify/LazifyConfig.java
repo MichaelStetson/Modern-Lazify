@@ -66,6 +66,9 @@ final class LazifyConfig {
                     if (safe != null) settings.put(option.key(), safe);
                 }
             }
+            if (!json.has("keybindSdl") && json.has("keybind")) {
+                settings.put("keybind", LegacyKeyConversion.fromGlfw((Integer) settings.get("keybind")));
+            }
         } catch (Exception e) {
             // Do not include the exception: parser diagnostics can contain API key text.
             LOGGER.warn("Could not read {}; keeping safe defaults", FILE);
@@ -74,6 +77,7 @@ final class LazifyConfig {
 
     synchronized void save() {
         JsonObject json = new JsonObject();
+        json.addProperty("keybindSdl", true);
         for (LegacySettingCatalog.Option option : LegacySettingCatalog.all()) {
             Object value = settings.get(option.key());
             switch (option.type()) {

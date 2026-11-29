@@ -16,7 +16,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -40,9 +39,9 @@ public final class LazifyClient implements ClientModInitializer {
         config.load();
         KeyMapping.Category category = KeyMapping.Category.register(CATEGORY_ID);
         toggleOverlay = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.lazify.toggle_overlay", InputConstants.Type.KEYSYM, config.getInt("keybind"), category));
+                "key.lazify.toggle_overlay", InputConstants.Type.KEYBOARD, config.getInt("keybind"), category));
         openSettings = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.lazify.open_settings", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_L, category));
+                "key.lazify.open_settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_L, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleOverlay.consumeClick()) {
@@ -92,7 +91,7 @@ public final class LazifyClient implements ClientModInitializer {
                 });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
                 LazifyCommands.register(dispatcher, config, monitor, statsService, this::openSettings));
-        LOGGER.info("Lazify client initialized for Minecraft 26.2");
+        LOGGER.info("Lazify client initialized for Minecraft 26.3");
     }
 
     private void openSettings() {
@@ -111,7 +110,7 @@ public final class LazifyClient implements ClientModInitializer {
         if (instance == null) return;
         instance.config.setInt("keybind", key);
         instance.config.save();
-        instance.toggleOverlay.setKey(InputConstants.Type.KEYSYM.getOrCreate(key));
+        instance.toggleOverlay.setKey(InputConstants.Type.KEYBOARD.getOrCreate(key));
         KeyMapping.resetMapping();
     }
 

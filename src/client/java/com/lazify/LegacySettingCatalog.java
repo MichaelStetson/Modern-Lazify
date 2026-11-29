@@ -26,7 +26,7 @@ final class LegacySettingCatalog {
         integer(options, defaults, "clickGuiHeight", 320, 220, 4096, "Interface", "Settings window height in pixels.");
         integer(options, defaults, "clickGuiX", -1, -1, 4096, "Interface", "Settings window horizontal position.");
         integer(options, defaults, "clickGuiY", -1, -1, 4096, "Interface", "Settings window vertical position.");
-        integer(options, defaults, "keybind", 96, 0, 348, "General", "Overlay toggle key (GLFW key code; use Controls or this screen to rebind).");
+        integer(options, defaults, "keybind", 53, 0, 511, "General", "Overlay toggle key (SDL scancode; use Controls or this screen to rebind).");
         bool(options, defaults, "keybindHold", false, "General", "Only show the overlay while holding its keybind.");
         bool(options, defaults, "showOnTab", true, "General", "Show the overlay while holding Tab.");
         bool(options, defaults, "overlayOverTab", false, "General", "Render over rather than behind the tab list.");

@@ -6,7 +6,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,7 +27,7 @@ abstract class AbstractContainerScreenMixin {
     private void lazify$middleClickShop(MouseButtonEvent event, boolean doubleClick,
                                         CallbackInfoReturnable<Boolean> callback) {
         int button = event.button();
-        if ((button != GLFW.GLFW_MOUSE_BUTTON_LEFT && button != GLFW.GLFW_MOUSE_BUTTON_RIGHT)
+        if ((button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT)
                 || !LazifyClient.middleClickShopEnabled() || !LazifyClient.inBedwars()) return;
         Minecraft client = Minecraft.getInstance();
         if (client.options.keyShift.isDown()) return;
@@ -37,7 +37,7 @@ abstract class AbstractContainerScreenMixin {
         Slot slot = lazify$getHoveredSlot(event.x(), event.y());
         if (slot == null || !slot.hasItem() || client.player == null || client.gameMode == null) return;
         client.gameMode.handleContainerInput(screen.getMenu().containerId, slot.index,
-                GLFW.GLFW_MOUSE_BUTTON_MIDDLE, ContainerInput.PICKUP, client.player);
+                2, ContainerInput.PICKUP, client.player);
         callback.setReturnValue(true);
     }
 

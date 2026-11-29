@@ -67,7 +67,10 @@ final class LegacyConfigImporter {
                 case INTEGER -> {
                     int number = new BigDecimal(raw).max(BigDecimal.valueOf(option.min()))
                             .min(BigDecimal.valueOf(option.max())).intValue();
-                    if (option.key().equals("keybind")) number = lwjgl2KeyToGlfw(number);
+                    if (option.key().equals("keybind")) {
+                        number = lwjgl2KeyToGlfw(number);
+                        if (number >= 0) number = LegacyKeyConversion.fromGlfw(number);
+                    }
                     yield number < 0 ? null : number;
                 }
                 case DECIMAL -> {

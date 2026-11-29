@@ -1,5 +1,6 @@
 package com.lazify;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -49,7 +50,7 @@ final class LazifyPositionScreen extends Screen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         double mouseX = event.x();
         double mouseY = event.y();
-        if (event.button() == 0) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             int doneX = (width - DONE_WIDTH) / 2;
             int doneY = height - DONE_HEIGHT - 8;
             if (LazifyScreenStyle.contains(mouseX, mouseY, doneX, doneY, DONE_WIDTH, DONE_HEIGHT)) {
@@ -72,7 +73,7 @@ final class LazifyPositionScreen extends Screen {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (dragging && event.button() == 0) {
+        if (dragging && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             LazifyHud.PreviewBounds bounds = LazifyHud.previewBounds();
             if (bounds != null) {
                 x = Math.max(0, Math.min(width - bounds.width(), (int) event.x() - dragOffsetX));
@@ -87,7 +88,7 @@ final class LazifyPositionScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0 && dragging) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && dragging) {
             dragging = false;
             return true;
         }

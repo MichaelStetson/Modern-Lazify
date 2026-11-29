@@ -1,12 +1,12 @@
 # Modern-Lazify
 
-Client-side Fabric port of Lazify’s BedWars stats HUD and gameplay utilities for Minecraft 26.2.
+Client-side Fabric port of Lazify’s BedWars stats HUD and gameplay utilities for Minecraft 26.3.
 
 ## Requirements
 
-- Minecraft 26.2
-- Fabric Loader 0.19.3 or newer and Fabric API
-- Java 25
+- Minecraft 26.3
+- Fabric Loader 0.19.5 or newer and Fabric API
+- Java 25 or newer
 
 ## Build and run
 
@@ -39,7 +39,7 @@ The Lazify and Nerdify HUDs use the legacy panel spacing, headers, column alignm
 
 ## Legacy config import
 
-On first launch, Forge settings from `config/lazify/lazify.cfg` or `config/lazify.cfg` are imported into `config/lazify.json`. The old file is kept unchanged. Provider keys are migrated locally, and legacy LWJGL keybinds are converted to GLFW key codes. Existing appearance presets in `config/lazify/presets/*.properties` remain readable. If `config/lazify.json` already exists, it takes precedence; back it up and remove it before launch to import the old config.
+On first launch, Forge settings from `config/lazify/lazify.cfg` or `config/lazify.cfg` are imported into `config/lazify.json`. The old file is kept unchanged. Provider keys are migrated locally, and legacy LWJGL keybinds are converted to SDL scancodes. Existing 26.2 configurations also have their GLFW keybind converted. Existing appearance presets in `config/lazify/presets/*.properties` remain readable. If `config/lazify.json` already exists, it takes precedence; back it up and remove it before launch to import the old config.
 
 ## Credits
 

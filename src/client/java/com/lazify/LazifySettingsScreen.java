@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -562,7 +562,7 @@ final class LazifySettingsScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() != 0) return super.mouseClicked(event, doubleClick);
+        if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(event, doubleClick);
         double mouseX = event.x();
         double mouseY = event.y();
         if (LazifyScreenStyle.contains(mouseX, mouseY, panelX, panelY, panelW, 24)) {
@@ -725,15 +725,15 @@ final class LazifySettingsScreen extends Screen {
     }
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (draggingWindow && event.button() == 0) {
+        if (draggingWindow && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             moveWindow(event.x(), event.y());
             return true;
         }
-        if (resizing && event.button() == 0) {
+        if (resizing && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             resizeWindow(event.x(), event.y());
             return true;
         }
-        if (draggingSetting != null && event.button() == 0) {
+        if (draggingSetting != null && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             LegacySettingCatalog.Option option = LegacySettingCatalog.option(draggingSetting);
             if (option != null) setSlider(option, event.x());
             return true;
@@ -743,7 +743,7 @@ final class LazifySettingsScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == 0 && draggingWindow) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggingWindow) {
             draggingWindow = false;
             if (!windowDragMoved && LazifyScreenStyle.contains(event.x(), event.y(),
                     moveButtonX(), panelY + 4, 88, 16)) {
@@ -754,12 +754,12 @@ final class LazifySettingsScreen extends Screen {
             }
             return true;
         }
-        if (event.button() == 0 && resizing) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && resizing) {
             resizing = false;
             flushAutosave();
             return true;
         }
-        if (event.button() == 0 && draggingSetting != null) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && draggingSetting != null) {
             draggingSetting = null;
             flushAutosave();
             return true;
@@ -776,12 +776,12 @@ final class LazifySettingsScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         if (!capturingOverlayKey) return super.keyPressed(event);
-        if (event.key() == GLFW.GLFW_KEY_ESCAPE) {
+        if (event.key() == InputConstants.KEY_ESCAPE) {
             capturingOverlayKey = false;
             init();
             return true;
         }
-        if (event.key() == GLFW.GLFW_KEY_UNKNOWN) return true;
+        if (event.key() == InputConstants.UNKNOWN.getValue()) return true;
         setPending("keybind", event.key());
         capturingOverlayKey = false;
         LazifyClient.rebindOverlayKey(event.key());
